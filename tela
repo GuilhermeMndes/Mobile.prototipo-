@@ -1,0 +1,389 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .phone-frame {
+    width: 320px;
+    margin: 1.5rem auto;
+    background: #0f1e3a;
+    border-radius: 36px;
+    border: 6px solid #1a2a45;
+    overflow: hidden;
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+  }
+
+  .notch {
+    width: 90px;
+    height: 22px;
+    background: #0d1a30;
+    border-radius: 0 0 14px 14px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .notch-cam {
+    width: 8px; height: 8px;
+    background: #0a1525;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .notch-mic {
+    width: 22px; height: 5px;
+    background: #0a1525;
+    border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .screen-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .navbar-m {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.2rem 0.6rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .brand-m {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .brand-icon-m {
+    width: 26px; height: 26px;
+    background: #c9a84c;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .brand-name-m {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #fff;
+  }
+  .brand-name-m .ya { color: #c9a84c; }
+
+  .btn-entrar-m {
+    background: rgba(201,168,76,0.12);
+    border: 0.5px solid rgba(201,168,76,0.35);
+    color: #c9a84c;
+    padding: 0.38rem 0.85rem;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .hero-m {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem 1.4rem 1rem;
+    text-align: center;
+    gap: 0;
+  }
+
+  .badge-pill-m {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 0.5px solid rgba(201,168,76,0.3);
+    color: #c9a84c;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.75rem;
+    border-radius: 99px;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-title-m {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+  }
+  .hero-title-m .accent { color: #c9a84c; }
+
+  .hero-sub-m {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.55;
+    margin-bottom: 1.1rem;
+    max-width: 240px;
+  }
+
+  .stat-row-m {
+    display: flex;
+    gap: 0.55rem;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .stat-chip-m {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 0.4rem 0.65rem;
+    text-align: center;
+  }
+  .stat-chip-m .num { font-size: 0.92rem; font-weight: 500; color: #fff; }
+  .stat-chip-m .lbl { font-size: 0.62rem; color: rgba(255,255,255,0.4); margin-top: 1px; }
+
+  .btn-reservar-m {
+    background: #c9a84c;
+    color: #0f1e3a;
+    border: none;
+    border-radius: 9px;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    justify-content: center;
+    max-width: 240px;
+  }
+
+  .dropdown-sheet {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: #132038;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 18px 18px 0 0;
+    z-index: 50;
+    padding: 0.5rem 0 0.75rem;
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+  }
+  .dropdown-sheet.open { transform: translateY(0); }
+
+  .sheet-handle {
+    width: 36px; height: 3px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px;
+    margin: 0.5rem auto 1rem;
+  }
+
+  .sheet-title {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0 1.2rem 0.5rem;
+  }
+
+  .sheet-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.75rem 1.2rem;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.88rem;
+    cursor: pointer;
+    border-bottom: 0.5px solid rgba(255,255,255,0.05);
+  }
+  .sheet-item:last-child { border-bottom: none; }
+  .sheet-item i { font-size: 18px; color: #c9a84c; }
+
+  .overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 40;
+  }
+  .overlay.show { display: block; }
+
+  .home-indicator {
+    height: 18px;
+    background: #0d1a30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .home-bar {
+    width: 80px; height: 3px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 99px;
+  }
+</style>
+
+<div style="padding:0.5rem 0 1rem;">
+  <div class="phone-frame">
+
+    <div class="notch">
+      <div class="notch-cam"></div>
+      <div class="notch-mic"></div>
+      <div class="notch-cam"></div>
+    </div>
+
+    <div class="screen-body">
+
+      <svg class="bg-svg" viewBox="0 0 320 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="gm1" cx="15%" cy="85%" r="55%">
+            <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="gm2" cx="85%" cy="15%" r="50%">
+            <stop offset="0%" stop-color="#3b6fd4" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#3b6fd4" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="580" fill="url(#gm1)"/>
+        <rect width="320" height="580" fill="url(#gm2)"/>
+
+        <g stroke="rgba(255,255,255,0.035)" stroke-width="0.5" fill="none">
+          <line x1="0" y1="60" x2="320" y2="60"/>
+          <line x1="0" y1="120" x2="320" y2="120"/>
+          <line x1="0" y1="180" x2="320" y2="180"/>
+          <line x1="0" y1="240" x2="320" y2="240"/>
+          <line x1="0" y1="300" x2="320" y2="300"/>
+          <line x1="0" y1="360" x2="320" y2="360"/>
+          <line x1="0" y1="420" x2="320" y2="420"/>
+          <line x1="0" y1="480" x2="320" y2="480"/>
+          <line x1="0" y1="540" x2="320" y2="540"/>
+          <line x1="64" y1="0" x2="64" y2="580"/>
+          <line x1="128" y1="0" x2="128" y2="580"/>
+          <line x1="192" y1="0" x2="192" y2="580"/>
+          <line x1="256" y1="0" x2="256" y2="580"/>
+        </g>
+
+        <polyline points="10,440 55,410 100,420 145,380 190,340 235,310 280,275 320,250" fill="none" stroke="rgba(201,168,76,0.18)" stroke-width="1.2"/>
+        <polyline points="10,490 55,465 100,475 145,445 190,420 235,395 280,365 320,345" fill="none" stroke="rgba(59,111,212,0.2)" stroke-width="1"/>
+
+        <circle cx="190" cy="340" r="3.5" fill="#c9a84c" fill-opacity="0.45"/>
+        <circle cx="100" cy="420" r="2.5" fill="#c9a84c" fill-opacity="0.35"/>
+        <circle cx="280" cy="275" r="3" fill="#c9a84c" fill-opacity="0.4"/>
+
+        <g fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.04)" stroke-width="0.5">
+          <rect x="220" y="420" width="85" height="55" rx="5"/>
+          <rect x="228" y="430" width="10" height="30" rx="2" fill="rgba(201,168,76,0.18)"/>
+          <rect x="243" y="440" width="10" height="20" rx="2" fill="rgba(201,168,76,0.12)"/>
+          <rect x="258" y="433" width="10" height="27" rx="2" fill="rgba(201,168,76,0.2)"/>
+          <rect x="273" y="437" width="10" height="23" rx="2" fill="rgba(201,168,76,0.14)"/>
+          <rect x="288" y="428" width="10" height="32" rx="2" fill="rgba(201,168,76,0.22)"/>
+        </g>
+
+        <g fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.04)" stroke-width="0.5">
+          <rect x="10" y="430" width="75" height="75" rx="37.5"/>
+          <path d="M47.5,467.5 L47.5,430 A37.5,37.5 0 0,1 85,467.5 Z" fill="rgba(201,168,76,0.1)"/>
+          <path d="M47.5,467.5 L85,467.5 A37.5,37.5 0 0,1 47.5,505 Z" fill="rgba(59,111,212,0.1)"/>
+          <path d="M47.5,467.5 L47.5,505 A37.5,37.5 0 0,1 10,467.5 Z" fill="rgba(255,255,255,0.03)"/>
+          <path d="M47.5,467.5 L10,467.5 A37.5,37.5 0 0,1 47.5,430 Z" fill="rgba(201,168,76,0.05)"/>
+        </g>
+
+        <circle cx="275" cy="90" r="30" fill="none" stroke="rgba(201,168,76,0.07)" stroke-width="0.5"/>
+        <circle cx="275" cy="90" r="18" fill="none" stroke="rgba(201,168,76,0.05)" stroke-width="0.5"/>
+        <circle cx="275" cy="90" r="8" fill="rgba(201,168,76,0.05)"/>
+
+        <circle cx="50" cy="150" r="22" fill="none" stroke="rgba(59,111,212,0.08)" stroke-width="0.5"/>
+        <circle cx="50" cy="150" r="12" fill="none" stroke="rgba(59,111,212,0.06)" stroke-width="0.5"/>
+
+        <circle cx="30" cy="230" r="1.5" fill="rgba(255,255,255,0.15)"/>
+        <circle cx="290" cy="190" r="1.5" fill="rgba(255,255,255,0.12)"/>
+        <circle cx="160" cy="130" r="1.5" fill="rgba(255,255,255,0.1)"/>
+      </svg>
+
+      <nav class="navbar-m">
+        <div class="brand-m">
+          <div class="brand-icon-m">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M3 12L12 4L21 12V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V12Z" stroke="#0f1e3a" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="brand-name-m"><span class="ya">Ya</span>Rooms</span>
+        </div>
+        <button class="btn-entrar-m" onclick="openSheet()">Entrar</button>
+      </nav>
+
+      <div class="hero-m">
+        <div class="badge-pill-m">Agendamento de salas</div>
+        <h1 class="hero-title-m">Reserve salas com <span class="accent">praticidade &amp; clareza</span></h1>
+        <p class="hero-sub-m">Gerencie espaços em tempo real. Sem conflitos, sem papéis.</p>
+
+        <div class="stat-row-m">
+          <div class="stat-chip-m">
+            <div class="num">+120</div>
+            <div class="lbl">Reservas hoje</div>
+          </div>
+          <div class="stat-chip-m">
+            <div class="num">98%</div>
+            <div class="lbl">Disponível</div>
+          </div>
+          <div class="stat-chip-m">
+            <div class="num">0</div>
+            <div class="lbl">Conflitos</div>
+          </div>
+        </div>
+
+        <button class="btn-reservar-m">
+          Fazer reserva agora
+          <i class="ti ti-arrow-right" aria-hidden="true" style="font-size:14px;"></i>
+        </button>
+      </div>
+
+      <div class="overlay" id="overlay" onclick="closeSheet()"></div>
+
+      <div class="dropdown-sheet" id="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Acesso</div>
+        <div class="sheet-item"><i class="ti ti-login" aria-hidden="true"></i> Entrar na conta</div>
+        <div class="sheet-item"><i class="ti ti-user-plus" aria-hidden="true"></i> Criar cadastro</div>
+        <div class="sheet-item"><i class="ti ti-key" aria-hidden="true"></i> Esqueci minha senha</div>
+      </div>
+
+    </div>
+
+    <div class="home-indicator">
+      <div class="home-bar"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openSheet() {
+  document.getElementById('sheet').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeSheet() {
+  document.getElementById('sheet').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+</script>
